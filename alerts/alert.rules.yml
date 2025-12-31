@@ -1,0 +1,10 @@
+groups:
+- name: system_alerts
+  rules:
+  - alert: HighMemoryUsage
+    expr: node_memory_MemAvailable_bytes / node_memory_MemtTotal_bytes < 0.2
+    for: 1m
+    labels:
+      serverity: warning
+    annotations:
+      description: Memory usage is above 80%
